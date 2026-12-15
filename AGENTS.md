@@ -26,3 +26,5 @@ keep only the PR-check budget). Do not merge a change that breaks this budget un
 PR records why and how it will be brought back under it.
 
 Run tests locally with the same parallel settings CI uses.
+
+Model use: follow the global rule in ~/.claude/CLAUDE.md 'Model use and cost' (Z.ai Flash first, then Haiku 5.5 for browser/desktop and mechanical work, Sonnet 5.5 decides and verifies in a fresh session, Opus 5.5 for architecture/security/diagnosis after a second failure; Haiku never completes a one-way action alone and stays under 100K-token prompts); the global file wins on conflict.
