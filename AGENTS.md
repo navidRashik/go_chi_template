@@ -3,8 +3,8 @@
 ## Tests must be parallel
 
 Every test in this repo must be safe to run at the same time as every other test.
-CI runs them in parallel on a shared 7-vCPU runner, so a serial or order-dependent
-test slows every PR.
+CI runs them in parallel, often on a shared self-hosted runner, so a serial or
+order-dependent test slows every PR.
 
 - Isolated state: each test, suite or shard gets its own database (unique name per
   process or shard), temp dir and cache keys. No shared globals, no fixed host
@@ -21,8 +21,8 @@ test slows every PR.
 
 CI budget: PR checks finish in 10 minutes or less; a deploy (build, push, roll,
 health check) takes 3-5 minutes; 10 minutes is the hard ceiling from merge to
-running in production. Do not merge a change that breaks this budget unless the
+running in production (where a merge deploys; repos without automatic deploys
+keep only the PR-check budget). Do not merge a change that breaks this budget unless the
 PR records why and how it will be brought back under it.
 
-Run locally in parallel on the devbox (`ssh devbox`, fresh clone), not on a laptop,
-with the same parallel settings CI uses.
+Run tests locally with the same parallel settings CI uses.
